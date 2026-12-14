@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caçadores de Relíquias</title>
+<meta name="claude:search" content="Caçadores de Relíquias é um jogo solo de exploração e risco (forçar a sorte) no navegador, em português. Uma expedição de quatro pessoas entra numa selva cheia de ruínas; o mapa é um grid de cartas viradas que se revelam a cada passo: trilhas, rios, armadilhas, ruínas, tribos e altares com relíquias. A grande decisão é avançar atrás de relíquias melhores ou voltar ao acampamento antes que acabem os suprimentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Caveat:wght@500;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo">
+  <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+  <span class="logo">Caçadores de Relíquias</span>
+  <div id="expedicoes" aria-label="Expedições"></div>
+  <div id="placar"></div>
+  <button class="btn ghost small so-largo" id="btnSom" data-act="som">Som</button>
+  <button class="btn ghost small" data-act="menu">Menu</button>
+</header>
+
+<main id="mesa">
+  <section id="diario-mapa">
+    <div id="mapa">
+      <div id="cartas"></div>
+      <svg id="rota" aria-hidden="true"></svg>
+      <div id="base" data-act="base"><span class="base-ico" aria-hidden="true"></span><span>Acampamento</span></div>
+      <div id="token" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <aside id="painel"></aside>
+</main>
+
+<div id="card"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

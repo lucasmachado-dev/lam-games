@@ -1,0 +1,9 @@
+# configurações locais
+.claude/
+
+# saves na nuvem desligados por enquanto (contém a URL do projeto Supabase)
+dados-ao-mar/nuvem.js
+
+# sistema
+Thumbs.db
+.DS_Store

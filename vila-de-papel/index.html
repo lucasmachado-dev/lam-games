@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vila de Papel</title>
+<meta name="claude:search" content="Vila de Papel é um jogo solo de rolar e desenhar (roll-and-write) no navegador, em português. A cada rodada o jogador rola três dados que definem a forma e o tipo de uma construção e a desenha numa folha quadriculada com um rio, ao longo de quatro estações com eventos como enchente e feira. Visual de caderno com desenho à caneta, parecido com jogos de papel e lápis de construir cidades.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Kalam:wght@400;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo">
+  <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+  <span class="logo">Vila de Papel</span>
+  <div id="estacoes" aria-label="Estação e rodada"></div>
+  <span class="pontos">Pontos <b id="total">0</b></span>
+  <button class="btn ghost small" id="btnSom" data-act="som">Som</button>
+  <button class="btn ghost small" data-act="menu">Menu</button>
+</header>
+
+<main id="mesa">
+  <section id="folha" aria-label="Folha da vila">
+    <svg id="mapa" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa quadriculado da vila"></svg>
+  </section>
+  <aside id="painel"></aside>
+</main>
+
+<div id="card"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

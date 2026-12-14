@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoloTênis</title>
+<meta name="claude:search" content="SoloTênis é um jogo de tênis com dados no navegador, em português, criado por Lucas A. Machado. O jogador enfrenta o computador numa quadra de saibro: saque, ataque e defesa são resolvidos com dois dados, com Ace, Winner, Rede, Fora e Erro não forçado, e a contagem segue o tênis de verdade com games, sets e tie-break. Parece um placar de quadra com uma partida de dados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Share+Tech+Mono&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo">
+  <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+  <span class="logo">SoloTênis</span>
+  <span class="por">by Lucas A. Machado</span>
+  <button class="btn ghost small" id="btnSom" data-act="som">Som</button>
+  <button class="btn ghost small" data-act="menu">Menu</button>
+</header>
+
+<main id="arena">
+  <section id="lado-quadra">
+    <div class="servicos cpu" id="servCpu"></div>
+    <div id="quadra-box">
+      <svg id="quadra" viewBox="0 0 320 520" role="img" aria-label="Quadra de tênis"></svg>
+      <div id="faixa" aria-live="polite"></div>
+    </div>
+    <div class="servicos eu" id="servEu"></div>
+  </section>
+  <section id="lado-painel">
+    <div id="placar" aria-label="Placar"></div>
+    <div id="jogada"></div>
+    <div id="lances"><h3>Narração</h3><ol id="narracao"></ol></div>
+  </section>
+</main>
+
+<div id="card"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<script src="game.js"></script>
+</body>
+</html>

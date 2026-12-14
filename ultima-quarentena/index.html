@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Última Quarentena</title>
+<meta name="claude:search" content="Última Quarentena é um jogo solo de sobrevivência zumbi no navegador, em português. De dia o grupo sai para revistar quarteirões de um mapa desenhado à caneta atrás de comida, água, remédios, munição e materiais; de noite a horda ataca as quatro entradas do abrigo e os sobreviventes defendem as barricadas. É preciso aguentar dez dias até o helicóptero de resgate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Kalam:wght@400;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo">
+  <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+  <span class="logo">Última Quarentena</span>
+  <div id="dias" aria-label="Dias até o resgate"></div>
+  <div id="barulho" aria-label="Barulho"></div>
+  <button class="btn ghost small so-largo" id="btnSom" data-act="som">Som</button>
+  <button class="btn ghost small" data-act="menu">Menu</button>
+</header>
+
+<main id="mesa">
+  <section id="cena">
+    <svg id="mapa" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa da cidade">
+      <defs>
+        <pattern id="hach" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#8d8270" stroke-width="2"/></pattern>
+        <pattern id="vazio" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V14" stroke="#a3261d" stroke-width="1.2" opacity=".5"/></pattern>
+      </defs>
+      <g id="ruas"></g><g id="quadras"></g><g id="alcances"></g>
+      <g id="equipe" class="oculto" style="transform:translate(330px,330px)"><g class="tok"><circle r="17" class="tok-fundo"/><circle r="17" class="tok-aro"/><text class="tok-n" y="6">3</text></g></g>
+    </svg>
+    <svg id="noite" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O abrigo de noite" hidden></svg>
+  </section>
+  <aside id="painel"></aside>
+</main>
+
+<div id="card"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dados ao Mar</title>
+<meta name="claude:search" content="Dados ao Mar é um RPG solo de piratas no navegador, em português. O jogador navega um navio por um mapa de hexágonos, enfrenta navios inimigos e monstros marinhos com dados, explora ilhas hexágono a hexágono, saqueia dungeons e negocia nos portos para ficar o mais rico possível. Visual de carta náutica antiga, parecido com um hex crawl de papel e lápis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<div id="game">
+  <header id="top">
+    <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+    <span class="logo">Dados ao Mar</span>
+    <span id="where"></span>
+    <span class="fort">Fortuna <b id="fortuna">0</b></span>
+    <button class="btn ghost small" data-act="diario">Diário</button>
+    <button class="btn ghost small" id="btnSom" data-act="som" aria-pressed="true">Som</button>
+    <button class="btn ghost small" data-act="menu">Menu</button>
+  </header>
+  <aside id="sheet" class="panel"></aside>
+  <main id="mapwrap">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa">
+      <defs>
+        <pattern id="waves" width="46" height="22" patternUnits="userSpaceOnUse">
+          <path d="M2 12 q5 -5 10 0 t10 0" fill="none" stroke="#9fd0d4" stroke-width="1.1" opacity=".28"/>
+          <path d="M25 3 q4 -4 8 0" fill="none" stroke="#9fd0d4" stroke-width="1" opacity=".2"/>
+        </pattern>
+        <pattern id="dgGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <rect width="32" height="32" fill="#f8f6f0"/>
+          <path d="M32 0H0V32" fill="none" stroke="#b7c8e2" stroke-width="1"/>
+        </pattern>
+        <pattern id="dgHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#26304f" stroke-width="1.1" opacity=".55"/>
+        </pattern>
+        <radialGradient id="dgGlow"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sea" cx="50%" cy="45%" r="75%">
+          <stop offset="0" stop-color="#1f6b78"/><stop offset="1" stop-color="#0c3440"/>
+        </radialGradient>
+      </defs>
+      <rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#sea)"/>
+      <rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#waves)"/>
+      <g id="layer"></g>
+    </svg>
+    <div id="tray" aria-live="polite"></div>
+    <div id="clima"></div>
+    <div id="duel"></div>
+    <div id="trade"></div>
+    <div id="fx"></div>
+    <div id="dica"></div>
+    <div class="zoom">
+      <button data-act="zoomMais" aria-label="Aproximar">+</button>
+      <button data-act="zoomMenos" aria-label="Afastar">−</button>
+      <button data-act="enquadrar" aria-label="Enquadrar mapa" title="Enquadrar">⤢</button>
+    </div>
+  </main>
+  <section id="side" class="panel">
+    <div id="scene"></div>
+    <div class="logwrap"><h3>Diário de bordo</h3><ol id="log"></ol></div>
+  </section>
+</div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<script src="data.js"></script>
+<script src="sons.js"></script>
+<script src="fx.js"></script>
+<script src="dungeon.js"></script>
+<script src="duel.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

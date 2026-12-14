@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faroleiro</title>
+<meta name="claude:search" content="Faroleiro é um jogo solo de dados no navegador, em português. Você cuida de um farol numa ilha durante dez noites de tempestade: escolhe a força da luz, gasta óleo e peças, controla o próprio cansaço e sinaliza navios para guiá-los entre as pedras até o porto. A luz do farol gira de verdade e revela os navios no mar escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo">
+  <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+  <span class="logo">Faroleiro</span>
+  <div id="noites" aria-label="Noites da temporada"></div>
+  <div id="placar" aria-label="Vidas salvas"></div>
+  <button class="btn ghost small so-largo" id="btnSom" data-act="som">Som</button>
+  <button class="btn ghost small" data-act="menu">Menu</button>
+</header>
+
+<main id="mesa">
+  <section id="cena">
+    <svg id="mar" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O farol visto de cima, no meio do mar">
+      <defs>
+        <radialGradient id="g-mar" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#1d4257"/><stop offset=".55" stop-color="#0f2a3b"/><stop offset="1" stop-color="#061520"/></radialGradient>
+        <linearGradient id="g-feixe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c2" stop-opacity=".85"/><stop offset=".55" stop-color="#ffe9a8" stop-opacity=".28"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+        <radialGradient id="g-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c2" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c2" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="700" height="700" fill="url(#g-mar)"/>
+      <g id="ondas"></g>
+      <g id="pedras"></g>
+      <g id="ilha"></g>
+      <g id="previsao"></g>
+      <g id="navios"></g>
+      <g id="feixe"><path id="feixe-forma" d="M350 350 L700 320 L700 380 Z" fill="url(#g-feixe)"/><path id="feixe-forma2" d="M350 350 L0 330 L0 370 Z" fill="url(#g-feixe)" opacity=".5"/></g>
+      <circle id="halo" cx="350" cy="350" r="70" fill="url(#g-halo)"/>
+      <g id="torre"></g>
+      <g id="chuva"></g>
+      <rect id="relampago" width="700" height="700" fill="#e9f1ff" opacity="0" pointer-events="none"/>
+      <rect id="luzdia" width="700" height="700" fill="#f6d9a6" opacity="0" pointer-events="none"/>
+    </svg>
+  </section>
+  <aside id="painel"></aside>
+</main>
+
+<div id="card"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

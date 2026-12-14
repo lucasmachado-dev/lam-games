@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LamGames</title>
+<meta name="claude:search" content="LamGames é uma coleção de jogos de mesa solo para jogar no navegador, em português. A página inicial mostra cada jogo como uma caixa ilustrada sobre um feltro de mesa, com descrição, gênero e um botão para jogar ou continuar a partida salva. Parecida com uma estante de jogos de tabuleiro ou um portal de jogos indie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Archivo+Black&family=Share+Tech+Mono&family=Special+Elite&family=IM+Fell+English+SC&family=Rye&family=Grenze+Gotisch:wght@600;800&family=UnifrakturCook:wght@700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE  : convite para uma noite de jogo; acolhedor, um pouco misterioso.
+IDEA   : uma mesa de jogo coberta de feltro, com as caixas dos jogos dispostas e dados espalhados.
+PICTURE: cada jogo é uma caixa com tampa ilustrada (masmorra no caderno, carta náutica com navio).
+COLOUR & TYPE: feltro verde-garrafa #123a30 dominante, papel #f4eddc nas caixas, vermelho-dado #d9483b de acento; Grenze Gotisch nos títulos, Alegreya Sans no texto.
+LAYOUT : cabeçalho curto com o nome e os dados; grade de caixas que se ajusta da tela larga ao celular; caixa "em breve" no fim.
+*/
+:root { color-scheme: dark; --felt: #123a30; --felt2: #0d2b24; --felt3: #18493c; --paper: #f4eddc; --ink: #1e1b16; --muted: #a9c2b8; --dado: #d9483b; --ouro: #f0c15a; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { min-height: 100%; }
+body {
+  margin: 0; color: var(--paper); font: 17px/1.5 'Alegreya Sans', system-ui, sans-serif; overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255,240,200,.16), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.55), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 2px, transparent 2px 6px),
+    var(--felt);
+}
+a { color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 40px) 48px; }
+
+/* cabeçalho */
+.topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-bottom: clamp(28px, 5vw, 48px); }
+.marca h1 { font: 800 clamp(56px, 11vw, 112px)/.85 'Grenze Gotisch', serif; margin: 0; letter-spacing: .5px; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
+.marca h1 span { color: var(--dado); }
+.marca p { margin: 14px 0 0; font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 46ch; }
+.dados { display: flex; gap: 14px; transform: rotate(-6deg); }
+.dado { width: clamp(56px, 8vw, 84px); aspect-ratio: 1; border-radius: 18%; background: var(--paper); box-shadow: inset 0 -6px 0 #d8cdb3, 0 10px 18px rgba(0,0,0,.4); display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: clamp(9px, 1.4vw, 13px); gap: 3px; animation: rola 1.2s cubic-bezier(.3,1.5,.5,1) both; }
+.dado.v { background: var(--dado); box-shadow: inset 0 -6px 0 #a8302a, 0 10px 18px rgba(0,0,0,.4); transform: rotate(14deg) translateY(10px); animation-delay: .15s; }
+.dado { justify-items: stretch; align-items: stretch; }
+.dado i { border-radius: 50%; background: var(--ink); }
+.dado.v i { background: var(--paper); }
+@keyframes rola { from { transform: rotate(-200deg) translateY(-40px); opacity: 0; } }
+
+/* estante de jogos */
+.titulo-secao { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.titulo-secao h2 { font: 600 30px/1.1 'Grenze Gotisch', serif; margin: 0; }
+.titulo-secao small { color: var(--muted); }
+.jogos { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 3vw, 28px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.caixa { position: relative; display: flex; flex-direction: column; border-radius: 14px; background: var(--paper); color: var(--ink); box-shadow: 0 2px 0 #cfc3a6, 0 6px 0 #b9ab8a, 0 18px 34px rgba(0,0,0,.45); overflow: hidden; transition: transform .25s cubic-bezier(.3,1.4,.5,1), box-shadow .25s; }
+.caixa:hover, .caixa:focus-within { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 2px 0 #cfc3a6, 0 6px 0 #b9ab8a, 0 28px 44px rgba(0,0,0,.5); }
+.capa { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 3px solid var(--ink); }
+.capa svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.capa .nome { position: absolute; left: 16px; bottom: 10px; font-size: clamp(34px, 5vw, 44px); line-height: 1; text-shadow: 0 3px 8px rgba(0,0,0,.6); }
+.corpo { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font: 700 12.5px 'Alegreya Sans', sans-serif; padding: 2px 9px; border-radius: 99px; background: #e7dcc2; color: #4b3f2a; }
+.corpo p { margin: 0; font-size: 16.5px; color: #3b3427; }
+.corpo p.credito { font-size: 14px; color: #6b5d43; }
+.corpo p.credito a { color: #2f7d3a; font-weight: 700; }
+.save { font-size: 14.5px; color: #5a4c33; padding: 8px 10px; border-radius: 8px; background: #ece2c9; border: 1px dashed #b9ab8a; }
+.save b { color: var(--ink); }
+.acoes { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+.btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border-radius: 10px; border: 2px solid var(--ink); font: 800 16.5px 'Alegreya Sans', sans-serif; text-decoration: none; box-shadow: 0 3px 0 var(--ink); transition: transform .08s, background .2s; }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.btn:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+.btn.jogar { background: var(--dado); color: #fff; }
+.btn.jogar:hover { background: #e85a4c; }
+.btn.sec { background: transparent; color: var(--ink); }
+.btn.sec:hover { background: #ece2c9; }
+
+/* caixa "em breve" */
+.breve { border-radius: 14px; border: 3px dashed rgba(244,237,220,.35); display: grid; place-items: center; text-align: center; padding: 32px 20px; min-height: 260px; color: var(--muted); }
+.breve > div > b { display: block; font: 600 28px 'Grenze Gotisch', serif; color: var(--paper); margin-bottom: 6px; }
+.breve .dado { padding: 9px; width: 54px; margin: 0 auto 14px; animation: none; opacity: .5; transform: rotate(12deg); }
+
+footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { .dado, .caixa { animation: none !important; transition: none !important; } }
+@media (max-width: 600px) {
+  .topo { grid-template-columns: 1fr; }
+  .dados { order: -1; justify-content: flex-start; }
+  .titulo-secao { flex-direction: column; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div class="marca">
+      <h1>Lam<span>Games</span></h1>
+      <p>Jogos de mesa solo para jogar no navegador. Role os dados, desenhe o mapa e veja até onde a sorte te leva.</p>
+    </div>
+    <div class="dados" aria-hidden="true">
+      <div class="dado"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
+      <div class="dado v"><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><i></i></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="t-jogos">
+    <div class="titulo-secao"><h2 id="t-jogos">Jogos</h2><small id="contagem"></small></div>
+    <ul class="jogos" id="jogos"></ul>
+  </section>
+
+  <footer>LamGames · feito com dados, papel e caneta.</footer>
+</div>
+
+<script>
+{
+/* ============================================================
+   "credito" (opcional) aparece embaixo da descrição; aceita link.
+   Para adicionar um jogo novo: crie a pasta dele ao lado das outras
+   e acrescente um objeto nesta lista. A capa é um SVG 400×250.
+   "pasta" aponta para o index.html do jogo (assim funciona também abrindo
+   direto do disco). "save" diz como ler a partida salva (opcional).
+   ============================================================ */
+const JOGOS = [
+  {
+    pasta: 'cacadores-de-reliquias/index.html',
+    nome: 'Caçadores de Relíquias',
+    fonte: "'Rye', Georgia, serif",
+    corNome: '#f3e6c4',
+    sombra: '0 2px 0 #3a2a18, 0 0 12px #000',
+    tags: ['Exploração', 'Forçar a sorte', 'Cartas'],
+    descricao: 'Uma expedição numa selva cheia de ruínas, revelada carta a carta. Mais um passo atrás de uma relíquia melhor, ou voltar ao acampamento enquanto ainda há suprimentos?',
+    capa: () => {
+      let s = '<rect width="400" height="250" fill="#f3e6c4"/>';
+      const cor = ['#3f6a45', '#36603d'];
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 7; x++) {
+        const X = 14 + x * 54, Y = 10 + y * 58, aberta = (x === 3 && y >= 1) || (x === 4 && y === 1) || (x === 2 && y === 0);
+        const cores = { '3,3': '#d9cfa4', '3,2': '#9cc7d6', '3,1': '#c9bfae', '4,1': '#e6c873', '2,0': '#f0d27a' };
+        s += `<rect x="${X}" y="${Y}" width="48" height="52" rx="5" fill="${aberta ? cores[x + ',' + y] || '#d9cfa4' : cor[(x + y) % 2]}" stroke="${aberta ? '#3a2a18' : '#5a6b3f'}" stroke-width="2"/>`;
+      }
+      s += '<path d="M200 250 L200 210 L200 160 L200 100 L254 100" fill="none" stroke="#b5442c" stroke-width="4" stroke-dasharray="8 6"/>';
+      s += '<g transform="translate(278 126)"><path d="M0 -14 L-8 0 L0 14 L8 0Z" fill="#d9a92b" stroke="#3a2a18" stroke-width="2"/></g><g transform="translate(150 36)"><path d="M-14 16 H14 M-10 16 V8 H10 V16 M-6 8 V0 H6 V8" fill="none" stroke="#3a2a18" stroke-width="2.5"/><circle cy="-6" r="4" fill="#d9a92b"/></g>';
+      s += '<circle cx="254" cy="100" r="12" fill="#b5442c" stroke="#fff6e0" stroke-width="3"/>';
+      return s;
+    },
+    save: () => {
+      let s = null; try { s = JSON.parse(localStorage.getItem('cacadores-v1')); } catch (e) { }
+      let rec = 0; try { rec = +localStorage.getItem('cacadores-recorde') || 0; } catch (e) { }
+      const bau = s && s.entregues ? s.entregues.reduce((a, r) => a + r.valor, 0) : 0;
+      if (s && s.fase !== 'fim' && s.grade) return { html: `Temporada em andamento: ${s.exp}ª expedição, ${bau} em relíquias no baú.${rec ? ` Recorde: <b>${rec}</b>.` : ''}`, continuar: true };
+      return rec ? { html: `Recorde: <b>${rec}</b> em relíquias.`, continuar: false } : null;
+    },
+  },
+  {
+    pasta: 'faroleiro/index.html',
+    nome: 'Faroleiro',
+    fonte: "'IM Fell English SC', Georgia, serif",
+    corNome: '#ffe9a8',
+    sombra: '0 2px 8px #000',
+    tags: ['Tensão', 'Gestão de recursos', 'Dados'],
+    descricao: 'Dez noites de tempestade numa ilha cercada de pedras. Escolha a força da luz, divida o óleo e as peças, vença o cansaço e sinalize os navios para guiá-los até o porto.',
+    capa: () => {
+      let s = '<rect width="400" height="250" fill="#0f2a3b"/><path d="M200 120 L400 40 L400 150Z" fill="#ffe9a8" opacity=".28"/><path d="M200 120 L0 70 L0 140Z" fill="#ffe9a8" opacity=".12"/>';
+      for (let i = 0; i < 18; i++) s += `<path d="M${(i * 53) % 400} ${150 + (i * 37) % 95} q10 -5 20 0" stroke="#4f7f99" stroke-width="2" fill="none" opacity=".6"/>`;
+      s += '<path d="M120 250 Q130 190 200 185 Q275 185 290 250Z" fill="#2a2f33"/><path d="M186 190 L192 96 H208 L214 190Z" fill="#ece4d2" stroke="#2b2a26" stroke-width="2"/><path d="M188 160 H212 M190 128 H210" stroke="#b3402e" stroke-width="9"/><rect x="189" y="80" width="22" height="17" fill="#ffe9a8"/><path d="M185 80 L200 66 L215 80Z" fill="#b3402e"/><circle cx="200" cy="88" r="16" fill="#ffe9a8" opacity=".35"/>';
+      s += '<g transform="translate(330 100) rotate(8)"><path d="M-24 -6 L14 -6 L24 0 L14 6 L-24 6Z" fill="#8f3b32" stroke="#000"/><rect x="-14" y="-4" width="20" height="8" fill="#c9a24a"/></g><g transform="translate(70 175) rotate(-10)"><path d="M-14 -5 L8 -5 L15 0 L8 5 L-14 5Z" fill="#d98a3d" stroke="#000"/></g>';
+      return s;
+    },
+    save: () => {
+      let s = null; try { s = JSON.parse(localStorage.getItem('faroleiro-v1')); } catch (e) { }
+      let rec = 0; try { rec = +localStorage.getItem('faroleiro-recorde') || 0; } catch (e) { }
+      if (s && s.fase !== 'fim' && s.navios) return { html: `Temporada em andamento: noite ${s.noite} de 10, ${s.vidas} vidas salvas.${rec ? ` Recorde: <b>${rec}</b>.` : ''}`, continuar: true };
+      return rec ? { html: `Recorde: <b>${rec}</b> vidas salvas.`, continuar: false } : null;
+    },
+  },
+  {
+    pasta: 'ultima-quarentena/index.html',
+    nome: 'Última Quarentena',
+    fonte: "'Special Elite', 'Courier New', monospace",
+    corNome: '#efe6d2',
+    sombra: '0 2px 8px #000',
+    tags: ['Sobrevivência', 'Zumbis', 'Gestão'],
+    descricao: 'A cidade caiu. De dia, seu grupo revista quarteirões atrás de comida, remédios e munição; de noite, a horda ataca as quatro entradas do abrigo. Aguente dez dias até o helicóptero.',
+    capa: () => {
+      let s = '<rect width="400" height="250" fill="#151b22"/><circle cx="330" cy="52" r="22" fill="#e8e2c8"/><circle cx="339" cy="46" r="20" fill="#151b22"/>';
+      s += '<path d="M0 250 V150 H40 V120 H80 V160 H110 V100 H150 V140 H185 V125 H215 V165 H250 V115 H290 V150 H330 V130 H370 V160 H400 V250Z" fill="#05080b"/>';
+      [[122, 112], [130, 126], [258, 128], [62, 134]].forEach(([x, y], i) => { s += `<rect x="${x}" y="${y}" width="7" height="9" fill="${i === 0 ? '#f2c96b' : '#3a3423'}"/>`; });
+      s += '<g transform="translate(200 66) rotate(-6)"><path d="M-30 0 Q-30 -13 -10 -13 H10 Q22 -13 22 0 Q22 9 8 9 H-18 Q-30 9 -30 0Z" fill="#0b0e0f"/><path d="M22 -4 H64 L69 -12" stroke="#0b0e0f" stroke-width="4" fill="none"/><path d="M-52 -21 H52 M0 -13 V-21" stroke="#0b0e0f" stroke-width="3"/><path d="M-14 9 L-60 140 L40 140 Z" fill="#f2e7b0" opacity=".12"/></g>';
+      for (let i = 0; i < 14; i++) { const x = 12 + i * 28 + (i % 3) * 5, y = 222 + (i % 2) * 8, k = .8 + (i % 3) * .12; s += `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-10 30 Q-12 0 0 0 Q12 0 10 30Z" fill="#2f3828"/><circle cy="-8" r="8" fill="#55603f"/><path d="M-8 4 L-18 -8 M8 4 L18 -9" stroke="#55603f" stroke-width="4" stroke-linecap="round"/><circle cx="-3" cy="-9" r="1.4" fill="#e9e1a0"/><circle cx="3" cy="-9" r="1.4" fill="#e9e1a0"/></g>`; }
+      return s;
+    },
+    save: () => {
+      let s = null; try { s = JSON.parse(localStorage.getItem('ultima-quarentena-v1')); } catch (e) { }
+      let rec = 0; try { rec = +localStorage.getItem('ultima-quarentena-recorde') || 0; } catch (e) { }
+      if (s && s.fase !== 'fim' && s.sob) return { html: `Abrigo de pé: dia ${s.dia} de ${s.resgate}, ${s.sob.length} sobrevivente${s.sob.length === 1 ? '' : 's'}.${rec ? ` Recorde: <b>${rec}</b> pontos.` : ''}`, continuar: true };
+      return rec ? { html: `Recorde: <b>${rec}</b> pontos.`, continuar: false } : null;
+    },
+  },
+  {
+    pasta: 'solo-tenis/index.html',
+    nome: 'SoloTênis',
+    fonte: "'Archivo Black', 'Arial Black', sans-serif",
+    corNome: '#fbf7ef',
+    tags: ['Esporte', 'Dados', 'Contra o computador'],
+    descricao: 'Uma partida de tênis decidida nos dados, de Lucas A. Machado. Saque, ataque e defesa contra o computador, com aces, winners, tie-break e a contagem do tênis de verdade.',
+    capa: () => `<rect width="400" height="250" fill="#1f6b3a"/>
+      <g transform="translate(200 125) rotate(-90)"><rect x="-120" y="-190" width="240" height="380" fill="#c4542f"/>
+      <g fill="none" stroke="#fbf7ef" stroke-width="3"><rect x="-100" y="-170" width="200" height="340"/><path d="M-75 -170V170 M75 -170V170 M-75 -85H75 M-75 85H75 M0 -85V85"/></g>
+      <line x1="-112" y1="0" x2="112" y2="0" stroke="#fbf7ef" stroke-width="4"/></g>
+      <path d="M90 175 Q190 40 300 95" fill="none" stroke="#d7f03a" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round"/>
+      <circle cx="300" cy="95" r="9" fill="#d7f03a" stroke="#a9c21f" stroke-width="2"/>
+      <g transform="translate(88 180)"><circle r="12" fill="#3d7bd9" stroke="#1b1d1f" stroke-width="2"/><circle cx="-8" cy="-6" r="7" fill="#f1c9a0" stroke="#1b1d1f" stroke-width="2"/><ellipse cx="18" cy="-14" rx="7" ry="9" fill="none" stroke="#1b1d1f" stroke-width="2.5"/></g>
+      <g transform="translate(318 70)"><circle r="12" fill="#e2563d" stroke="#1b1d1f" stroke-width="2"/><circle cx="8" cy="6" r="7" fill="#f1c9a0" stroke="#1b1d1f" stroke-width="2"/></g>
+      <g transform="translate(14 14)"><rect width="154" height="56" rx="6" fill="#2b2f33" stroke="#4a5056" stroke-width="3"/>
+      <text x="12" y="25" font-family="Share Tech Mono, monospace" font-size="15" fill="#f2f5e8">VOCÊ   6  4  40</text><text x="12" y="45" font-family="Share Tech Mono, monospace" font-size="15" fill="#f2f5e8">CPU    3  4  30</text></g>`,
+    save: () => {
+      let h = null, s = null;
+      try { h = JSON.parse(localStorage.getItem('solo-tenis-historico')); } catch (e) { }
+      try { const t = JSON.parse(localStorage.getItem('solo-tenis-v1')); s = t && t.S; } catch (e) { }
+      const hist = h && (h.v || h.d) ? ` Histórico: <b>${h.v}</b> vitória${h.v === 1 ? '' : 's'}, <b>${h.d}</b> derrota${h.d === 1 ? '' : 's'}.` : '';
+      if (s && s.vencedor === null && s.sets) return { html: `Partida em andamento contra o computador.${hist}`, continuar: true };
+      return hist ? { html: hist.trim(), continuar: false } : null;
+    },
+  },
+  {
+    pasta: 'vila-de-papel/index.html',
+    nome: 'Vila de Papel',
+    fonte: "'Fraunces', Georgia, serif",
+    corNome: '#22305a',
+    sombra: '0 2px 0 #fbf8ef, 0 0 10px #fbf8ef, 0 0 18px #fbf8ef',
+    tags: ['Rolar e desenhar', 'Partidas curtas', 'Quebra-cabeça'],
+    descricao: 'Role três dados e desenhe casas, fazendas, oficinas e torres numa folha quadriculada cortada por um rio. Quatro estações, eventos inesperados e o desafio de bater o próprio recorde.',
+    capa: () => {
+      const C = 25, ox = 25, oy = 0;
+      let s = '<rect width="400" height="250" fill="#fbf8ef"/>';
+      for (let i = 0; i <= 16; i++) s += `<path d="M${ox + i * C} 0V250" stroke="#b9c9e3"/>`;
+      for (let j = 0; j <= 10; j++) s += `<path d="M0 ${oy + j * C}H400" stroke="#b9c9e3"/>`;
+      const cel = (x, y, cor) => `<rect x="${ox + x * C + 1}" y="${oy + y * C + 1}" width="${C - 2}" height="${C - 2}" fill="${cor}"/>`;
+      [[6, 0], [6, 1], [7, 1], [7, 2], [7, 3], [8, 3], [8, 4], [8, 5], [7, 5], [7, 6], [7, 7], [6, 7], [6, 8], [6, 9]].forEach(([x, y]) => { s += cel(x, y, '#9fcbea'); });
+      const pecas = [[[4, 1], [5, 1], [4, 2], '#f4c7b8'], [[5, 2], [5, 3], [6, 3], '#cfe5b0'], [[8, 1], [9, 1], [10, 1], '#d9d5cc'], [[9, 3], [9, 4], [10, 3], [10, 4], '#cfe5b0'], [[3, 3], [4, 3], [4, 4], '#f4c7b8'], [[9, 5], '#bfe0f0'], [[5, 5], [5, 6], [6, 6], '#f6e3a1'], [[10, 6], [11, 6], [11, 7], '#f4c7b8'], [[8, 8], '#cdc6e2']];
+      pecas.forEach(p => { const cor = p[p.length - 1]; p.slice(0, -1).forEach(([x, y]) => { s += cel(x, y, cor); }); const xs = p.slice(0, -1); s += xs.map(([x, y]) => `<rect x="${ox + x * C}" y="${oy + y * C}" width="${C}" height="${C}" fill="none" stroke="#22305a" stroke-width="1.6"/>`).join(''); });
+      s += `<g transform="translate(300 150) rotate(-12)"><rect width="46" height="46" rx="9" fill="#fff" stroke="#22305a" stroke-width="2.5"/><circle cx="13" cy="13" r="4.5" fill="#22305a"/><circle cx="23" cy="23" r="4.5" fill="#22305a"/><circle cx="33" cy="33" r="4.5" fill="#22305a"/></g>`;
+      s += `<g transform="translate(345 172) rotate(14)"><rect width="40" height="40" rx="8" fill="#f2b632" stroke="#22305a" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="#22305a"/><circle cx="28" cy="28" r="4" fill="#22305a"/></g>`;
+      s += `<g transform="translate(260 40) rotate(28)"><rect x="0" y="0" width="120" height="12" rx="2" fill="#f2b632" stroke="#7a5a08"/><path d="M120 0 l18 6 l-18 6z" fill="#e8cf94" stroke="#7a5a08"/><path d="M132 4 l6 2 l-6 2z" fill="#22305a"/></g>`;
+      return s;
+    },
+    save: () => {
+      let s = null; try { s = JSON.parse(localStorage.getItem('vila-de-papel-v1')); } catch (e) { }
+      let rec = 0; try { rec = +localStorage.getItem('vila-de-papel-recorde') || 0; } catch (e) { }
+      const est = ['Primavera', 'Verão', 'Outono', 'Inverno'];
+      if (s && !s.fim && s.grade) return { html: `Vila em andamento: ${est[s.estacao] || ''}, rodada ${s.turno}.${rec ? ` Recorde: <b>${rec}</b> pontos.` : ''}`, continuar: true };
+      return rec ? { html: `Recorde: <b>${rec}</b> pontos.`, continuar: false } : null;
+    },
+  },
+  {
+    pasta: 'dados-ao-mar/index.html',
+    nome: 'Dados ao Mar',
+    fonte: "'UnifrakturCook', serif",
+    corNome: '#f4eddc',
+    tags: ['Piratas', 'Exploração', 'Hexágonos'],
+    descricao: 'Navegue entre ilhas, enfrente navios e monstros marinhos, explore terra adentro e saqueie dungeons. Junte ouro até virar Capitão da Coroa.',
+    capa: () => {
+      const hex = (cx, cy, r) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 180 * (60 * i - 30); return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+      let grade = '';
+      for (let r = -1; r < 8; r++) for (let c = -1; c < 13; c++) { const x = c * 34.6 + (r % 2 ? 17.3 : 0), y = r * 30; grade += `<polygon points="${hex(x, y, 20)}" fill="none" stroke="#a9dde0" stroke-opacity=".14"/>`; }
+      return `<defs><radialGradient id="mar" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#22788a"/><stop offset="1" stop-color="#0c3440"/></radialGradient></defs>
+        <rect width="400" height="250" fill="url(#mar)"/>${grade}
+        ${[[300, 70, 26], [70, 150, 20], [340, 190, 16]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r * 1.5}" ry="${r}" fill="#5fb3b0" opacity=".35"/><ellipse cx="${x}" cy="${y}" rx="${r * 1.2}" ry="${r * .8}" fill="#e8cf94" stroke="#8a6d3b" stroke-width="2"/><ellipse cx="${x + 3}" cy="${y - 2}" rx="${r * .7}" ry="${r * .45}" fill="#6ea064"/>`).join('')}
+        <path d="M70 150 Q140 110 190 130 T300 70" fill="none" stroke="#ff6b4a" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+        <g transform="translate(190 128) scale(1.6)"><path d="M-16 2 H16 L11 10 H-12Z" fill="#5a3a1e" stroke="#2a1a0b"/><path d="M-2 2 V-20 M7 2 V-13" stroke="#2a1a0b" stroke-width="1.6"/><path d="M-2 -18 Q8 -12 -2 -2Z M7 -12 Q14 -8 7 -1Z M-4 -18 Q-14 -10 -4 -2Z" fill="#f3ecdc"/><path d="M-2 -20 l-7 2 l7 2z" fill="#111"/></g>
+        <g transform="translate(360 40)" opacity=".7"><circle r="18" fill="none" stroke="#f3ecdc"/><path d="M0 -22 L4 0 L0 22 L-4 0Z M-22 0 L0 4 L22 0 L0 -4Z" fill="#f3ecdc"/></g>`;
+    },
+    save: () => {
+      const ps = [1, 2, 3].map(n => { try { return JSON.parse(localStorage.getItem('dadosaomar-v1-e' + n)); } catch (e) { return null; } }).filter(p => p && p.hero);
+      if (!ps.length) return null;
+      ps.sort((a, b) => (b.salvoEm || 0) - (a.salvoEm || 0));
+      const p = ps[0], r = p.resumo || {};
+      return `${ps.length > 1 ? `${ps.length} partidas salvas. Última: ` : 'Partida salva: '}<b>${esc(p.hero.nome)}</b> no ${esc(p.ship.nome)}${r.fortuna != null ? `, fortuna ${r.fortuna}` : ''}${p.titulo ? ', Capitão da Coroa' : ''}${p.over ? ' (fim de jogo)' : ''}.`;
+    },
+  },
+  {
+    pasta: 'breu/index.html',
+    nome: 'Breu',
+    fonte: "'Grenze Gotisch', serif",
+    corNome: '#f4eddc',
+    tags: ['Masmorra', 'Tochas', 'Caderno'],
+    descricao: 'Um aventureiro fracote, poucas tochas e uma masmorra que vai sendo desenhada no caderno a cada porta aberta. Desça três níveis e enfrente o chefe.',
+    credito: 'Inspirado no <b>NoteQuest</b>, de Tiago Junges (<a href="https://www.coisinhaverde.com.br" target="_blank" rel="noopener">Coisinha Verde</a>).',
+    capa: () => {
+      let grade = '';
+      for (let x = 0; x <= 400; x += 20) grade += `<path d="M${x} 0V250" stroke="#b7c8e2" stroke-width="1"/>`;
+      for (let y = 0; y <= 250; y += 20) grade += `<path d="M0 ${y}H400" stroke="#b7c8e2" stroke-width="1"/>`;
+      const sala = (x, y, w, h) => `<rect x="${x - 8}" y="${y - 8}" width="${w + 16}" height="${h + 16}" rx="5" fill="url(#hach)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f8f6f0"/><path d="M${x} ${y}h${w}v${h}h${-w}z" fill="none" stroke="#1d2540" stroke-width="3" stroke-linejoin="round"/>`;
+      return `<defs><pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="6" stroke="#26304f" stroke-width="1.1" opacity=".55"/></pattern>
+        <radialGradient id="luz" cx="62%" cy="56%" r="60%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0d0b0a" stop-opacity=".78"/></radialGradient>
+        <radialGradient id="tocha"><stop offset="0" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs>
+        <rect width="400" height="250" fill="#f8f6f0"/>${grade}
+        ${sala(40, 40, 80, 100)}${sala(120, 80, 100, 20)}${sala(220, 60, 120, 120)}${sala(260, 180, 40, 60)}
+        <g fill="#1d2540"><rect x="116" y="84" width="8" height="12" rx="1.5"/><rect x="216" y="84" width="8" height="12" rx="1.5"/><rect x="274" y="176" width="12" height="8" rx="1.5"/></g>
+        ${[0, 1, 2, 3].map(i => `<line x1="${263}" y1="${192 + i * 12}" x2="${297}" y2="${192 + i * 12}" stroke="#1d2540" stroke-width="1.5"/>`).join('')}
+        <g transform="translate(290 95)"><path fill="#7a1d17" d="M0 -11a9 9 0 0 0-9 9c0 3.3 1.6 5 3.6 6v4.6h10.8V4c2-1 3.6-2.7 3.6-6a9 9 0 0 0-9-9z"/><circle cx="-3.5" cy="-2" r="2.4" fill="#f8f6f0"/><circle cx="3.5" cy="-2" r="2.4" fill="#f8f6f0"/></g>
+        <rect width="400" height="250" fill="url(#luz)"/>
+        <circle cx="250" cy="140" r="46" fill="url(#tocha)"/><circle cx="250" cy="140" r="10" fill="#1d2540" stroke="#f8f6f0" stroke-width="3"/><path d="M258 120 C263 126 263 131 260 135 C259 132 257 131 256 129 C255 132 252 133 254 136 C249 132 251 126 258 120Z" fill="#ff8a1f"/>`;
+    },
+    save: () => {
+      let s = null; try { s = JSON.parse(localStorage.getItem('breu-save-v1')); } catch (e) { }
+      if (!s || !s.hero) return null;
+      return `Partida salva: <b>${esc(s.hero.nome)}</b>${s.dungeon ? ` em ${esc(s.dungeon.nome)}` : ''}${s.dead ? ' (morreu)' : ''}.`;
+    },
+  },
+];
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lista = document.getElementById('jogos');
+lista.innerHTML = JOGOS.map(j => {
+  // save() pode devolver um texto (há partida para continuar) ou { html, continuar }
+  let info = null; try { info = j.save && j.save(); } catch (e) { }
+  const salvo = typeof info === 'string' ? info : info && info.html, continuar = typeof info === 'string' ? true : !!(info && info.continuar);
+  return `<li class="caixa">
+    <a class="capa" href="${j.pasta}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">${j.capa()}</svg><span class="nome" style="font-family:${j.fonte};color:${j.corNome}${j.sombra ? `;text-shadow:${j.sombra}` : ''}">${esc(j.nome)}</span></a>
+    <div class="corpo">
+      <div class="tags">${j.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      <p>${esc(j.descricao)}</p>
+      ${j.credito ? `<p class="credito">${j.credito}</p>` : ''}
+      ${salvo ? `<div class="save">${salvo}</div>` : ''}
+      <div class="acoes"><a class="btn jogar" href="${j.pasta}">${continuar ? 'Continuar' : 'Jogar'} ${esc(j.nome)}</a></div>
+    </div>
+  </li>`;
+}).join('') + `<li class="breve"><div><div class="dado" aria-hidden="true"><i></i><b></b><b></b><b></b><i></i><b></b><b></b><b></b><i></i></div><b>Em breve</b>Mais jogos estão sendo desenhados.</div></li>`;
+document.getElementById('contagem').textContent = `${JOGOS.length} jogos para jogar agora`;
+}
+</script>
+</body>
+</html>
