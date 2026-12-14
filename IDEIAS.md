@@ -1,10 +1,150 @@
 # Ideias de jogos para a LamGames
 
-Jogos que ainda não foram feitos. Os que já existem na coleção: **Breu**, **Dados ao Mar**, **Vila de Papel**, **SoloTênis**, **Última Quarentena**, **Faroleiro** e **Caçadores de Relíquias**. Todas as ideias desta lista já viraram jogo.
+Os jogos que já existem na coleção: **Breu**, **Dados ao Mar**, **Vila de Papel**, **SoloTênis**, **Última Quarentena**, **Faroleiro**, **Caçadores de Relíquias**, **O Caso da Rua das Flores**, **Crônicas de Valmor**, **Madrugada na Vila** e **Brigada**.
 
-Todos seguem o espírito da LamGames: jogos de mesa solo, decididos nos dados, para jogar no navegador e no celular.
+Todos seguem o espírito da LamGames: jogos de mesa solo, decididos nos dados, para jogar no navegador e no celular. As ideias novas ficam primeiro; as que já viraram jogo estão no fim do arquivo.
+
+**Resumo das ideias novas**
+
+| Ideia | Gênero | O que traz de novo para a coleção |
+|---|---|---|
+| O Caso da Rua das Flores — **feito** | dedução | o primeiro jogo de investigação: pensar, não só arriscar |
+| Brigada — **feito** | fogo que se espalha | o mapa muda sozinho a cada turno |
+| Grande Prêmio de Papel | corrida | velocidade e curvas, contra rivais |
+| O Alquimista | combinar dados | quebra-cabeça de dados, rápido |
+| Estação Aurora | gestão de crises | vários sistemas quebrando ao mesmo tempo |
+| Colmeia | quebra-cabeça tranquilo | um jogo calmo, para relaxar |
 
 ---
+
+# Ideias novas
+
+## O Caso da Rua das Flores (dedução) — feito
+
+> Já virou jogo, na pasta `caso-rua-das-flores/`. No jogo, o crime virou o roubo do troféu da Festa das Flores: descobrir quem levou, onde escondeu e a que horas (no lugar de "com o quê"), com álibis que têm horário.
+
+**Gênero:** investigação e dedução · **Partida:** 20–30 min
+
+Um crime aconteceu numa vila pequena. Há 6 suspeitos, 6 lugares e 6 objetos, e só uma combinação é a verdadeira. Você tem 7 dias para descobrir quem foi, onde e com o quê, antes que o culpado fuja da cidade.
+
+**Como funcionaria**
+- **No início:** o jogo sorteia em segredo o culpado, o lugar e o objeto. O resto vira pistas espalhadas pela vila.
+- **Cada dia:** você tem 3 ações. Pode visitar um lugar, interrogar um suspeito ou examinar um objeto.
+- **Os dados:** decidem quanto a ação rende. Uma rolagem baixa dá uma pista vaga ("não foi alguém de chapéu"); uma alta dá uma pista certeira ("a Dona Lurdes estava na padaria às 9h").
+- **Mentiras:** alguns suspeitos mentem. Duas pistas que se contradizem mostram que alguém está escondendo algo.
+- **O caderno:** o jogo traz uma tabela de dedução, em que você risca o que já descartou e circula as suspeitas, como num caderno de detetive.
+- **Acusar:** você pode acusar a qualquer momento. Acertar cedo vale mais pontos; errar custa um dia inteiro.
+- **Fim:** acerto, ou o culpado foge no fim do 7º dia.
+
+**Visual:** um mural de cortiça com fotos dos suspeitos, recortes de jornal e barbante vermelho ligando as pistas que você encontrou.
+
+**Por que combina:** é o primeiro jogo da coleção em que o principal é raciocinar, e não forçar a sorte. Cada partida é um caso novo.
+
+---
+
+## Brigada (fogo que se espalha) — feito
+
+> Já virou jogo, na pasta `brigada/`. No jogo, o fogo forte também solta fagulhas que saltam 2 casas a favor do vento, por cima de rios e estradas.
+
+**Gênero:** controle de área com tensão · **Partida:** 15–20 min
+
+Um incêndio começou numa floresta perto de uma vila. Você comanda uma brigada de bombeiros e precisa impedir que o fogo chegue às casas.
+
+**Como funcionaria**
+- **O mapa:** um grid de mata, campos, rios, estradas e casas. O vento tem uma direção que muda de vez em quando.
+- **Cada turno:** os dados dizem para onde o fogo avança; ele cresce mais a favor do vento e mais rápido na mata seca.
+- **A brigada:** você tem algumas equipes (caminhão-pipa, equipe de aceiro, helicóptero). Cada uma tem um número de ações por turno: apagar uma casa em chamas, molhar uma área, abrir um aceiro (uma faixa sem mato onde o fogo não passa).
+- **Recursos:** a água acaba e precisa ser reabastecida no rio. O helicóptero é forte, mas só pode ser usado poucas vezes.
+- **Eventos:** o vento vira, uma chuva fraca, uma explosão num depósito.
+- **Fim:** o fogo se apaga ou queima tudo o que pode. A pontuação são as casas salvas e a floresta que sobrou.
+
+**Visual:** um mapa visto de cima em que o fogo se espalha de verdade, com fumaça na direção do vento, e as áreas queimadas ficando cinza.
+
+**Por que combina:** nenhum jogo da coleção tem um mapa que muda sozinho a cada turno. A tensão vem de ver o fogo crescer e escolher o que salvar.
+
+---
+
+## Grande Prêmio de Papel (corrida)
+
+**Gênero:** corrida · **Partida:** 10–15 min por corrida
+
+Uma corrida de carrinhos numa pista desenhada à mão, contra 3 pilotos controlados pelo computador.
+
+**Como funcionaria**
+- **A pista:** dividida em casas, com retas e curvas. Cada curva tem uma velocidade máxima.
+- **A marcha:** a cada turno você escolhe a marcha (1 a 5). Cada marcha rola um número de dados diferente: marcha alta vai mais longe, mas é mais difícil de controlar.
+- **Curvas:** entrar numa curva acima da velocidade máxima gasta pneus. Sem pneus, você roda e perde a vez.
+- **Vácuo:** ficar logo atrás de outro carro dá um impulso extra na próxima reta.
+- **Pit stop:** troca os pneus e recupera o carro, mas perde tempo.
+- **Campeonato:** 3 ou 4 pistas diferentes, com pontos por posição em cada corrida.
+
+**Visual:** uma pista desenhada a lápis numa folha de caderno, com carrinhos de papel coloridos e as marcas de pneu nas curvas.
+
+**Por que combina:** a coleção não tem corrida. São partidas curtas, com uma decisão clara a cada turno: acelerar ou segurar.
+
+---
+
+## O Alquimista (combinar dados)
+
+**Gênero:** quebra-cabeça com dados · **Partida:** 15 min
+
+Você é aprendiz numa loja de poções. Clientes chegam com pedidos, e você combina ingredientes, representados por dados, para preparar as poções antes que eles desistam.
+
+**Como funcionaria**
+- **Os ingredientes:** cada dado é um ingrediente (erva, cogumelo, cristal, pó de estrela…), e o número dele é a potência.
+- **As receitas:** cada pedido pede uma combinação, por exemplo "três números iguais", "uma sequência de 4" ou "soma acima de 20 usando só cristais".
+- **Cada rodada:** você rola os dados e pode rolar de novo até 2 vezes, guardando os que quiser.
+- **Ferramentas:** o caldeirão, o pilão e a balança modificam os dados (+1, inverter, dividir um dado em dois), e cada uma tem usos limitados.
+- **Clientes:** cada cliente tem uma paciência que diminui a cada rodada. Poções boas trazem moedas e fama; clientes que desistem tiram fama.
+- **Fim:** depois de uma semana na loja. A pontuação é a fama.
+
+**Visual:** a bancada de uma loja de poções, com frascos borbulhantes de cores diferentes e fumaça mudando de cor quando a poção dá certo.
+
+**Por que combina:** é rápido e muito diferente dos outros: o tabuleiro são os próprios dados. Bom para partidas no celular.
+
+---
+
+## Estação Aurora (gestão de crises)
+
+**Gênero:** gestão sob pressão · **Partida:** 25–35 min
+
+Uma estação de pesquisa na Antártida, no inverno, sem contato com o continente por 12 semanas. Os sistemas quebram um atrás do outro, e a equipe é pequena.
+
+**Como funcionaria**
+- **Os sistemas:** aquecimento, energia, comunicação, estufa e oficina. Cada um tem um estado (ok, falhando, quebrado).
+- **A equipe:** 4 pesquisadores, cada um com uma especialidade e um nível de cansaço e de ânimo.
+- **Cada semana:** os dados sorteiam as falhas e o clima lá fora. Você distribui a equipe entre consertar, cuidar da estufa, descansar e fazer a pesquisa (que dá pontos).
+- **Efeitos em cadeia:** sem energia, o aquecimento falha; sem aquecimento, a equipe adoece; sem estufa, a comida acaba.
+- **Saídas no gelo:** às vezes é preciso sair na nevasca para consertar uma antena ou buscar um suprimento lançado de avião. É arriscado.
+- **Fim:** chegar à 12ª semana. A pontuação é a pesquisa concluída e quantos voltaram bem.
+
+**Visual:** a planta da estação vista de cima, com luzes de alerta piscando nos módulos com problema e a nevasca passando por fora.
+
+**Por que combina:** tem a tensão da Última Quarentena, mas sem combate: o inimigo é o frio e as falhas em cadeia.
+
+---
+
+## Colmeia (quebra-cabeça tranquilo)
+
+**Gênero:** colocação de peças, relaxante · **Partida:** 10–15 min
+
+Você cuida de uma colmeia durante uma primavera. Os dados dizem que tipo de favo você pode construir, e você o encaixa num tabuleiro de hexágonos.
+
+**Como funcionaria**
+- **Os favos:** mel, pólen, cria (novas abelhas) e cera. Cada dado sorteia um tipo e uma forma (1, 2 ou 3 hexágonos juntos).
+- **A pontuação:** depende dos vizinhos. O mel vale mais longe da entrada, a cria precisa ficar perto do pólen, e a cera só pontua na borda.
+- **A rainha:** uma vez por estação, ela deixa você escolher o dado em vez de rolar.
+- **Estações:** a cada estação, as flores mudam e alguns tipos de favo valem mais.
+- **Fim:** quando a colmeia enche. Dá para tentar bater o próprio recorde, como na Vila de Papel.
+
+**Visual:** um tabuleiro de hexágonos cor de mel que vai sendo preenchido, com abelhas voando entre as flores do jardim em volta.
+
+**Por que combina:** um jogo calmo para jogar sem pressa, com a forma de hexágonos que só o Dados ao Mar usa.
+
+---
+
+# Ideias que já viraram jogo
+
 
 ## Faroleiro — feito
 

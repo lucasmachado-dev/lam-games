@@ -6,6 +6,10 @@ Jogos de mesa solo para jogar no navegador: role os dados, desenhe o mapa e veja
 
 | Jogo | Pasta | Em poucas palavras |
 |---|---|---|
+| Brigada | `brigada/` | Incêndio florestal que se espalha com o vento: comande os bombeiros e salve a vila. |
+| Madrugada na Vila | `madrugada-na-vila/` | Zumbis num bairro de hexágonos: aguente das 18h às 6h protegendo o abrigo. |
+| Crônicas de Valmor | `cronicas-de-valmor/` | RPG solo de fantasia com sistema próprio, inspirado no 3 Dados uma Vida um RPG, de Tiago Alves (Jogador Solo). |
+| O Caso da Rua das Flores | `caso-rua-das-flores/` | Dedução: quem roubou o troféu, onde escondeu e a que horas. |
 | Caçadores de Relíquias | `cacadores-de-reliquias/` | Expedição numa selva de cartas viradas: avançar atrás de relíquias ou voltar a tempo. |
 | Faroleiro | `faroleiro/` | Dez noites de tempestade guiando navios entre as pedras. |
 | Última Quarentena | `ultima-quarentena/` | Sobrevivência zumbi: busca de dia, cerco de noite, resgate no dia 10. |

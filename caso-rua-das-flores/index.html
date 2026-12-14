@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Caso da Rua das Flores</title>
+<meta name="claude:search" content="O Caso da Rua das Flores é um jogo solo de investigação e dedução no navegador, em português. O troféu da Festa das Flores sumiu: em 7 dias, o jogador interroga 6 suspeitos, revista esconderijos e ouve a vizinhança para descobrir quem roubou, onde escondeu e a que horas. Os dados decidem quanto cada ação rende, o culpado mente e os álibis têm horário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Caveat:wght@500;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo">
+  <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+  <span class="logo">O Caso da Rua das Flores</span>
+  <div id="dias" aria-label="Dias de investigação"></div>
+  <button class="btn ghost small so-largo" id="btnSom" data-act="som">Som</button>
+  <button class="btn ghost small" data-act="menu">Menu</button>
+</header>
+
+<main id="mesa">
+  <section id="mural" aria-label="Mural da investigação">
+    <div class="secao"><h2 class="etiqueta">Suspeitos</h2><div id="suspeitos"></div></div>
+    <div class="secao meio">
+      <div><h2 class="etiqueta">Esconderijos</h2><div id="lugares"></div></div>
+      <div id="trofeu" class="nota-pin"><b>O troféu</b><span>Festa das Flores</span></div>
+    </div>
+    <div class="secao"><h2 class="etiqueta">A hora do roubo</h2><div id="horas"></div></div>
+    <svg id="barbante" aria-hidden="true"></svg>
+  </section>
+  <aside id="painel"></aside>
+</main>
+
+<div id="card"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

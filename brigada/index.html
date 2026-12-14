@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brigada</title>
+<meta name="claude:search" content="Brigada é um jogo solo de combate a incêndio florestal no navegador, em português. O fogo se espalha sozinho pelo mapa a cada turno, levado pelo vento; o jogador comanda um caminhão-pipa, uma equipe de brigadistas e um helicóptero para abrir aceiros, jogar água e salvar as casas da vila. A pontuação são as casas salvas e a mata que sobrou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo">
+  <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+  <span class="logo">Brigada</span>
+  <div id="status"></div>
+  <button class="btn ghost small so-largo" id="btnSom" data-act="som">Som</button>
+  <button class="btn ghost small" data-act="menu">Menu</button>
+</header>
+<main id="mesa">
+  <section id="cena"><svg id="mapa" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa da serra com o incêndio"></svg></section>
+  <aside id="painel"></aside>
+</main>
+<div id="card"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<script src="game.js"></script>
+</body>
+</html>

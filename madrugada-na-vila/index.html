@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madrugada na Vila</title>
+<meta name="claude:search" content="Madrugada na Vila é um jogo solo de zumbis num bairro de hexágonos, no navegador, em português. O jogador precisa aguentar 12 horas até o amanhecer protegendo o abrigo no centro da vila: revista casas, resgata vizinhos, pega madeira para as barricadas e usa fogos de artifício para atrair os zumbis para longe. A cada hora, dois dados escolhem a rua por onde os zumbis entram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Patrick+Hand&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo">
+  <a class="lam" href="../index.html" title="Voltar para a LamGames">‹ LamGames</a>
+  <span class="logo">Madrugada na Vila</span>
+  <div id="relogio" aria-label="Horas até o amanhecer"></div>
+  <button class="btn ghost small so-largo" id="btnSom" data-act="som">Som</button>
+  <button class="btn ghost small" data-act="menu">Menu</button>
+</header>
+<main id="mesa">
+  <section id="cena"><svg id="mapa" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa da vila em hexágonos"></svg></section>
+  <aside id="painel"></aside>
+</main>
+<div id="card"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<script src="game.js"></script>
+</body>
+</html>

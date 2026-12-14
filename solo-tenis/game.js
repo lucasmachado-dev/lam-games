@@ -78,6 +78,8 @@ function rolar() {
   const quem = quemAge(); if (quem === null) return;
   const d = [d6(), d6()];
   UI.rolou = true;
+  UI.faixa = null; // um aviso antigo (como "2º serviço") some na próxima rolagem
+
   SOM.tocar('dados');
   if (S.fase === 'saque') saque(quem, d);
   else if (S.fase === 'ataque') ataque(quem, d);
